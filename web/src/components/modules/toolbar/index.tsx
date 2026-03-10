@@ -28,6 +28,7 @@ import {
     type ToolbarSortField,
     type ToolbarSortOrder,
 } from './view-options-store';
+import { useSettingStore, LANGUAGE_OPTIONS } from '@/stores/setting';
 
 const CHANNEL_FILTER_OPTIONS: ChannelFilter[] = ['all', 'enabled', 'disabled'];
 const GROUP_FILTER_OPTIONS: GroupFilter[] = ['all', 'with-members', 'empty'];
@@ -62,6 +63,7 @@ function CreateDialogContent({ activeItem }: { activeItem: ToolbarPage }) {
 
 export function Toolbar() {
     const t = useTranslations('toolbar');
+    const tSettings = useTranslations('settings');
     const { activeItem } = useNavStore();
     const toolbarItem = isToolbarPage(activeItem) ? activeItem : null;
     const searchTerm = useSearchStore((s) => (toolbarItem ? s.searchTerms[toolbarItem] || '' : ''));
@@ -82,6 +84,7 @@ export function Toolbar() {
     const setModelFilter = useToolbarViewOptionsStore((s) => s.setModelFilter);
     const [expandedSearchItem, setExpandedSearchItem] = useState<ToolbarPage | null>(null);
     const searchExpanded = expandedSearchItem === toolbarItem;
+    const { locale, setLocale } = useSettingStore();
 
     if (!toolbarItem) return null;
     const showLayoutOptions = toolbarItem !== 'group';
@@ -148,7 +151,7 @@ export function Toolbar() {
                 transition={{ duration: 0.2 }}
                 className="flex items-center gap-2"
             >
-                {/* 搜索按钮/展开框 */}
+                {/* Search button/expand box */}
                 <div className="relative h-9 w-9">
                     {!searchExpanded ? (
                         <motion.button
@@ -321,7 +324,51 @@ export function Toolbar() {
                     </PopoverContent>
                 </Popover>
 
-                {/* 创建按钮 */}
+                {/* Language Switcher */}
+                <Popover>
+                    <PopoverTrigger asChild>
+                        <button
+                            type="button"
+                            aria-label={tSettings('language.label')}
+                            className={buttonVariants({
+                                variant: 'ghost',
+                                size: 'icon',
+                                className: 'rounded-xl transition-none hover:bg-transparent text-muted-foreground hover:text-foreground',
+                            })}
+                        >
+                            <span className="text-lg">
+                                {LANGUAGE_OPTIONS.find(opt => opt.value === locale)?.flag || '🌐'}
+                            </span>
+                        </button>
+                    </PopoverTrigger>
+                    <PopoverContent
+                        align="center"
+                        side="bottom"
+                        sideOffset={8}
+                        className="w-40 rounded-2xl border border-border/60 bg-card p-2 shadow-xl"
+                    >
+                        <div className="grid gap-1">
+                            {LANGUAGE_OPTIONS.map((option) => (
+                                <button
+                                    key={option.value}
+                                    type="button"
+                                    onClick={() => setLocale(option.value)}
+                                    className={cn(
+                                        'h-9 rounded-lg px-2 text-xs font-medium inline-flex items-center justify-start gap-2 transition-colors',
+                                        locale === option.value
+                                            ? 'bg-primary text-primary-foreground'
+                                            : 'hover:bg-muted/20 text-foreground'
+                                    )}
+                                >
+                                    <span className="text-base">{option.flag}</span>
+                                    <span>{tSettings(option.nameKey)}</span>
+                                </button>
+                            ))}
+                        </div>
+                    </PopoverContent>
+                </Popover>
+
+                {/* Create button */}
                 <MorphingDialog>
                     <MorphingDialogTrigger className={buttonVariants({ variant: "ghost", size: "icon", className: "rounded-xl transition-none hover:bg-transparent text-muted-foreground hover:text-foreground" })}>
                         <Plus className="size-4 transition-colors duration-300" />
