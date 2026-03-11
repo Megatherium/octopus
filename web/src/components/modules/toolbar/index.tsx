@@ -63,7 +63,7 @@ function CreateDialogContent({ activeItem }: { activeItem: ToolbarPage }) {
 
 export function Toolbar() {
     const t = useTranslations('toolbar');
-    const tSettings = useTranslations('settings');
+    const tSetting = useTranslations('setting');
     const { activeItem } = useNavStore();
     const toolbarItem = isToolbarPage(activeItem) ? activeItem : null;
     const searchTerm = useSearchStore((s) => (toolbarItem ? s.searchTerms[toolbarItem] || '' : ''));
@@ -329,7 +329,7 @@ export function Toolbar() {
                     <PopoverTrigger asChild>
                         <button
                             type="button"
-                            aria-label={tSettings('language.label')}
+                            aria-label={tSetting('language.label')}
                             className={buttonVariants({
                                 variant: 'ghost',
                                 size: 'icon',
@@ -361,7 +361,7 @@ export function Toolbar() {
                                     )}
                                 >
                                     <span className="text-base">{option.flag}</span>
-                                    <span>{tSettings(option.nameKey)}</span>
+                                    <span>{tSetting(option.nameKey as Parameters<typeof tSetting>[0])}</span>
                                 </button>
                             ))}
                         </div>

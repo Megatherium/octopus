@@ -4,9 +4,9 @@ import { persist } from 'zustand/middleware';
 export type Locale = 'zh_hans' | 'zh_hant' | 'en';
 
 export const LANGUAGE_OPTIONS: { value: Locale; flag: string; nameKey: string }[] = [
-    { value: 'en', flag: '🇺🇸', nameKey: 'settings.language.en' },
-    { value: 'zh_hans', flag: '🇨🇳', nameKey: 'settings.language.zh_hans' },
-    { value: 'zh_hant', flag: '🇭🇰', nameKey: 'settings.language.zh_hant' },
+    { value: 'en', flag: '🇺🇸', nameKey: 'language.en' },
+    { value: 'zh_hans', flag: '🇨🇳', nameKey: 'language.zh_hans' },
+    { value: 'zh_hant', flag: '🇭🇰', nameKey: 'language.zh_hant' },
 ];
 
 interface SettingState {
